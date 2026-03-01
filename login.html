@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Traffic Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--bg-dark);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        .login-card .logo {
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 0;
+            font-size: 1.5rem;
+        }
+
+        .login-form .form-group {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .login-form input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            padding: 14px 16px;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Outfit';
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        .login-form input:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .captcha-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px dashed var(--neon-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            user-select: none;
+        }
+
+        .captcha-box span {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan-glow);
+            font-style: italic;
+            text-decoration: line-through;
+        }
+
+        .captcha-container input {
+            flex: 1;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .error-msg {
+            color: var(--neon-red);
+            background: rgba(255, 23, 68, 0.1);
+            border: 1px solid rgba(255, 23, 68, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="logo">
+            <i class="fa-solid fa-network-wired logo-icon"></i>
+            <span>System Login</span>
+        </div>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label
+                    style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; display: block;">Username</label>
+                <input type="text" id="username" placeholder="Enter username..." required>
+            </div>
+            <div class="form-group">
+                <label
+                    style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; display: block;">Password</label>
+                <input type="password" id="password" placeholder="Enter password..." required>
+            </div>
+            <div class="form-group">
+                <label style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; display: block;">Security
+                    Captcha</label>
+                <div class="captcha-container">
+                    <div class="captcha-box">
+                        <span id="captcha-text"></span>
+                    </div>
+                    <input type="text" id="captcha-input" placeholder="Captcha" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary login-btn">Access Dashboard</button>
+
+            <div id="error-msg" class="error-msg">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Invalid credentials or captcha.</span>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // If already logged in, redirect back to dashboard
+            if (localStorage.getItem("authenticated") === "true") {
+                window.location.href = "index.html";
+                return;
+            }
+
+            const captchaText = document.getElementById("captcha-text");
+            const captchaInput = document.getElementById("captcha-input");
+            const loginForm = document.getElementById("loginForm");
+            const errorMsg = document.getElementById("error-msg");
+
+            let captchaValue = "";
+
+            function generateCaptcha() {
+                const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Removed O, 0, I, 1
+                captchaValue = "";
+                for (let i = 0; i < 5; i++) {
+                    captchaValue += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                captchaText.innerText = captchaValue;
+            }
+
+            generateCaptcha();
+
+            loginForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const user = document.getElementById("username").value.trim();
+                const pass = document.getElementById("password").value;
+                const cap = captchaInput.value.trim().toUpperCase();
+
+                if (user === "TrafficPolice101" && pass === "123" && cap === captchaValue) {
+                    localStorage.setItem("authenticated", "true");
+                    window.location.href = "index.html";
+                } else {
+                    errorMsg.style.display = "flex";
+                    generateCaptcha();
+                    captchaInput.value = "";
+                    document.getElementById("password").value = "";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

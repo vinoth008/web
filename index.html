@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic AI - Dashboard</title>
+  <!-- Modern Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <!-- Auth Check -->
+  <script>
+    if (localStorage.getItem("authenticated") !== "true") {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+
+<body>
+  <div class="app-container">
+    <div class="sidebar-overlay"></div>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-traffic-light"></i>
+        </div>
+        <div class="logo-text">
+          <h1>Traffic AI</h1>
+          <p>Smart Control</p>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <p>Theme</p>
+        <div class="theme-toggle">
+          <button class="toggle-btn active"><i class="fa-regular fa-sun"></i> Light</button>
+          <button class="toggle-btn"><i class="fa-regular fa-moon"></i> Dark</button>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#dashboard" class="nav-item" data-target="view-dashboard">
+          <i class="fa-solid fa-border-all"></i>
+          <span>Dashboard</span>
+          <span class="active-dot"></span>
+        </a>
+        <a href="#monitoring" class="nav-item active" data-target="view-monitoring">
+          <i class="fa-solid fa-traffic-light"></i>
+          <span>Monitoring</span>
+          <span class="active-dot"></span>
+        </a>
+        <a href="#analytics" class="nav-item" data-target="view-analytics">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Analytics</span>
+          <span class="active-dot"></span>
+        </a>
+        <a href="#settings" class="nav-item" data-target="view-settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+          <span class="active-dot"></span>
+        </a>
+      </nav>
+
+      <div class="system-status">
+        <h3>System Status</h3>
+        <div class="status-item">
+          <span>CPU</span>
+          <div class="val-group">
+            <span class="dot green"></span>
+            <span class="val">26%</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <span>Memory</span>
+          <div class="val-group">
+            <span class="dot orange"></span>
+            <span class="val">85%</span>
+          </div>
+        </div>
+        <div class="status-item">
+          <span>Network</span>
+          <div class="val-group">
+            <span class="dot green"></span>
+            <span class="val">1ms</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- DASHBOARD VIEW -->
+      <div id="view-dashboard" class="page-view" style="display: none;">
+        <div class="page-padding">
+          <header class="topbar-alt">
+            <div class="header-left">
+              <div class="mobile-nav-trigger"><i class="fa-solid fa-bars"></i></div>
+              <h2>Traffic Control Dashboard</h2>
+              <p class="subtitle">Welcome back, Traffic Police 101 &bull; 2026-03-01 04:45:11 UTC</p>
+            </div>
+            <div class="header-right">
+              <div class="time-filters">
+                <button class="filter-btn solid-blue" data-range="realtime">Real-time</button>
+                <button class="filter-btn border" data-range="hour">Last Hour</button>
+                <button class="filter-btn border" data-range="6h">Last 6H</button>
+                <button class="filter-btn border" data-range="today">Today</button>
+              </div>
+              <div class="user-profile-badge" id="logout-trigger" style="cursor: pointer;" title="Click to logout">
+                <div class="profile-icon">T</div>
+                <span>Traffic Police 101</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="sub-nav" id="dashboard-subnav">
+            <button class="sub-tab solid-blue" data-target="dash-overview">Overview</button>
+            <button class="sub-tab border" data-target="dash-live">Live Status</button>
+            <button class="sub-tab border" data-target="dash-actions">Quick Actions</button>
+            <button class="sub-tab border" data-target="dash-insights">Insights</button>
+          </div>
+
+          <!-- Dashboard Overview Tab -->
+          <div id="dash-overview" class="dash-subview" style="display:block;">
+            <div class="card system-overview">
+              <div class="overview-header">
+                <h3>System Overview</h3>
+                <div class="header-time"><i class="fa-solid fa-table-cells-large blue-text"></i> 16:28:43</div>
+              </div>
+              <div class="overview-stats">
+                <div class="stat-col">
+                  <div class="icon-circle green-bg"><i class="fa-solid fa-check green-text"></i></div>
+                  <p>System Health</p>
+                  <h4>94.9%</h4>
+                  <span class="trend green-text">Healthy</span>
+                </div>
+                <div class="stat-col">
+                  <div class="icon-circle green-bg"><i class="fa-solid fa-traffic-light green-text"></i></div>
+                  <p>Weather Condition</p>
+                  <h4>25.1°C</h4>
+                  <span class="trend green-text">Warm</span>
+                </div>
+                <div class="stat-col">
+                  <div class="icon-circle green-bg"><i class="fa-regular fa-lightbulb green-text"></i></div>
+                  <p>AI Response Time</p>
+                  <h4>35.8ms</h4>
+                  <span class="trend green-text">Poor</span>
+                </div>
+                <div class="stat-col">
+                  <div class="icon-circle blue-bg"><i class="fa-solid fa-car blue-text"></i></div>
+                  <p>Current Flow</p>
+                  <h4>145.9/hour</h4>
+                  <span class="trend blue-text">Very High</span>
+                </div>
+                <div class="stat-col">
+                  <div class="icon-circle green-bg"><i class="fa-solid fa-stopwatch green-text"></i></div>
+                  <p>Avg Wait Time</p>
+                  <h4>1.9 minutes</h4>
+                  <span class="trend green-text">Good</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-grid">
+              <div class="card live-metrics">
+                <div class="card-title-row">
+                  <h3>Live Traffic Metrics</h3>
+                  <span class="badge blue">REAL-TIME</span>
+                </div>
+                <div class="metric-row">
+                  <div style="flex:1;">
+                    <p class="metric-label">Total Vehicle Count</p>
+                  </div>
+                  <div class="trend-box right-align">
+                    <div class="mini-chart text-right"><canvas id="miniChart1" height="20" width="80"></canvas></div>
+                    <span class="trend green-text">+892 from last hour</span>
+                  </div>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-row">
+                  <div style="flex:1;">
+                    <p class="metric-label">Congestion Index</p>
+                  </div>
+                  <div class="trend-box right-align">
+                    <div class="mini-chart text-right"><canvas id="miniChart2" height="20" width="80"></canvas></div>
+                    <span class="trend green-text">-4.3% reduction</span>
+                  </div>
+                </div>
+                <div class="prediction-box">
+                  <span class="pred-label">Next peak prediction:</span>
+                  <strong class="pred-val">17:15 (High volume expected)</strong>
+                </div>
+              </div>
+
+              <div class="card ai-control">
+                <div class="card-title-row">
+                  <h3><i class="fa-solid fa-robot blue-text"></i> AI Control System</h3>
+                  <span class="badge blue">ACTIVE</span>
+                </div>
+                <div class="circular-progress-container">
+                  <div class="circular-progress">
+                    <svg viewBox="0 0 36 36" class="circular-chart blue">
+                      <path class="circle-bg"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="circle" stroke-dasharray="97.1, 100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="circle-text">
+                      <strong>97.1%</strong>
+                      <span>Efficiency</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ai-stats-list">
+                  <div class="ai-stat">
+                    <span class="ai-label">Models Running</span>
+                    <span class="val green-text">3/3</span>
+                  </div>
+                  <div class="ai-stat">
+                    <span class="ai-label">Average Decision Speed</span>
+                    <span class="val green-text" id="ai-decision-speed">167ms</span>
+                  </div>
+                  <div class="ai-stat-footer">
+                    <em id="ai-update-time">Last Update: just now</em>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden Dashboard Sub-tabs content -->
+          <div id="dash-live" class="dash-subview" style="display:none;">
+            <div class="card dark-heatmap-card"
+              style="background:#0f172a; border-radius:16px; padding:24px; position:relative; overflow:hidden;">
+              <div
+                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; z-index:10; position:relative;">
+                <h3 style="color:white; font-size:20px; display:flex; align-items:center; gap:10px; margin:0;">
+                  <span style="width:4px; height:20px; background:#0ea5e9; border-radius:2px; display:block;"></span>
+                  Live Traffic Heatmap
+                </h3>
+                <div class="heatmap-filters hm-buttons" style="display:flex; gap:10px;">
+                  <button class="hm-filter active" data-type="all">All</button>
+                  <button class="hm-filter" data-type="congestion">Congestion</button>
+                  <button class="hm-filter" data-type="accidents">Accidents</button>
+                </div>
+              </div>
+
+              <div class="svg-map-container" id="dash-svg-heatmap"
+                style="position:relative; width:100%; height:400px; background: repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255,255,255,0.03) 49px, rgba(255,255,255,0.03) 50px), repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255,255,255,0.03) 49px, rgba(255,255,255,0.03) 50px); border-radius:12px; border:1px solid rgba(255,255,255,0.05); overflow: hidden;">
+
+                <svg viewBox="0 0 1000 400" preserveAspectRatio="none"
+                  style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
+                  <!-- Curved Road Path Connections -->
+                  <!-- Path 1: Cyan Curve passing Left Yellow to Center Red -->
+                  <path d="M -50 190 Q 60 200 120 186 T 480 130 T 1050 150" fill="none" stroke="#0ea5e9"
+                    stroke-width="2.5" stroke-linecap="round" opacity="0.6"
+                    style="filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.4));" />
+
+                  <!-- Path 2: Purple Curve passing Bottom Yellow to Bottom Right Red -->
+                  <path d="M -50 310 Q 140 290 280 296 T 720 320 T 1050 350" fill="none" stroke="#8b5cf6"
+                    stroke-width="2.5" stroke-linecap="round" opacity="0.6"
+                    style="filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.4));" />
+
+                  <!-- Path 3: Purple sharp vertical intersecting Bottom Yellow -->
+                  <path d="M 180 -50 Q 220 120 280 296 T 310 450" fill="none" stroke="#8b5cf6" stroke-width="2.5"
+                    stroke-linecap="round" opacity="0.6"
+                    style="filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.4));" />
+
+                  <!-- Path 4: Cyan sharp vertical right -->
+                  <path d="M 650 -50 Q 600 150 520 450" fill="none" stroke="#0ea5e9" stroke-width="2.5"
+                    stroke-linecap="round" opacity="0.6"
+                    style="filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.4));" />
+                </svg>
+
+                <!-- Glowing Nodes mapped to SVG Paths using percentages -->
+                <!-- Left Yellow (Congestion) (120, 186) -->
+                <div class="hm-node yellow hm-type-congestion" style="top:46.5%; left:12%;"
+                  data-info="Minor Congestion: 42nd St"></div>
+                <!-- Bottom Yellow (Congestion) (280, 296) -->
+                <div class="hm-node yellow hm-type-congestion" style="top:74%; left:28%;"
+                  data-info="Heavy Traffic: Broadway"></div>
+                <!-- Center Red (Accident) (480, 130) -->
+                <div class="hm-node red pulse-fast hm-type-accidents" style="top:32.5%; left:48%;"
+                  data-info="Accident Reported: Main Ave"></div>
+                <!-- Bottom Right Red (Accident) (720, 320) -->
+                <div class="hm-node red pulse-fast hm-type-accidents" style="top:80%; left:72%;"
+                  data-info="Lane Blocked: Exit 5"></div>
+                <!-- Top Right Green (Clear) (780, 144) -->
+                <div class="hm-node green" style="top:36%; left:78%;" data-info="Flow Optimal: Sector 4"></div>
+              </div>
+            </div>
+          </div>
+          <div id="dash-actions" class="dash-subview" style="display:none;">
+            <div class="card">
+              <h3 style="margin-bottom:15px">Quick Actions</h3>
+              <p class="text-secondary">Execute immediate macro-commands across the grid.</p>
+              <div style="display:flex; gap:15px; margin-top:20px;">
+                <button class="filter-btn solid-blue" onclick="alert('All lights turned Green for 30s!')">All Green
+                  Pulse</button>
+                <button class="filter-btn border" onclick="alert('Running diagnostics...')">Run Grid Diagnostic</button>
+                <button class="filter-btn border" style="color:red; border-color:red"
+                  onclick="alert('EMERGENCY FLASH ACTIVATED!')">Emergency Flash All</button>
+              </div>
+            </div>
+          </div>
+          <div id="dash-insights" class="dash-subview" style="display:none;">
+            <div class="card">
+              <h3 style="margin-bottom:15px">AI Insights Engine</h3>
+              <ul style="color:#64748b; line-height: 1.8; margin-left:20px;">
+                <li>Route 66 congestion typically peaks around 5:15 PM today, reducing by 12% if the northern ramp is
+                  restricted.</li>
+                <li>Sector 4 AI model was updated 12 hours ago and reflects a 4% accuracy boost on truck detection.</li>
+                <li>Consider replacing the western camera node due to continuous packet drop last night.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MONITORING VIEW -->
+      <div id="view-monitoring" class="page-view" style="display: block;">
+        <header class="topbar">
+          <div style="display:flex; align-items:center; gap: 10px;">
+            <div class="mobile-nav-trigger"><i class="fa-solid fa-bars"></i></div>
+            <h2>Traffic Monitoring</h2>
+          </div>
+          <div class="live-status">
+            <span class="dot green"></span>
+            <span>Live</span>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <div class="card monitoring-card">
+            <div class="card-header">
+              <div class="intersection-title">
+                <div class="title-icon">
+                  <i class="fa-solid fa-traffic-light"></i>
+                </div>
+                <div class="title-text">
+                  <h3 id="current-intersection-name">Mirpur 10</h3>
+                  <p>Times Square District - User: Traffic Police 101</p>
+                </div>
+              </div>
+              <div class="active-badge">
+                <div class="badge-top">
+                  <span class="dot active-dot-green"></span>
+                  ACTIVE
+                </div>
+                <span class="timestamp" id="mon-timestamp">2026-03-01 09:18:36</span>
+              </div>
+            </div>
+
+            <div class="view-tabs" id="mon-subnav">
+              <button class="tab active" data-target="mon-live">Live</button>
+              <button class="tab" data-target="mon-stats">Stats</button>
+              <button class="tab" data-target="mon-history">History</button>
+            </div>
+
+            <!-- Monitoring Live Tab -->
+            <div id="mon-live" class="mon-subview" style="display:block;">
+              <div class="intersection-view">
+                <div class="road horizontal">
+                  <div class="lane-divider"></div>
+                </div>
+                <div class="road vertical">
+                  <div class="lane-divider-vert"></div>
+                </div>
+                <div class="crosswalk"></div>
+
+                <div class="light-panel n-card override-target" data-dir="N">
+                  <span class="dir">N</span><span class="circle green"></span><span class="timer">29</span>
+                </div>
+                <div class="light-panel s-card override-target" data-dir="S">
+                  <span class="dir">S</span><span class="circle green"></span><span class="timer">29</span>
+                </div>
+                <div class="light-panel e-card override-target" data-dir="E">
+                  <span class="dir">E</span><span class="circle red"></span><span class="timer"
+                    style="color:#ef4444">35</span>
+                </div>
+                <div class="light-panel w-card override-target" data-dir="W">
+                  <span class="dir">W</span><span class="circle red"></span><span class="timer"
+                    style="color:#ef4444">35</span>
+                </div>
+
+                <div class="street-label st-north">42ND ST</div>
+                <div class="street-label st-west">BROADWAY</div>
+              </div>
+
+              <div class="metrics-row">
+                <div class="metric-card">
+                  <p class="label">VEHICLES</p>
+                  <h4 id="mon-veh-count">1,247</h4>
+                  <span class="trend blue-text">+12%</span>
+                </div>
+                <div class="metric-card">
+                  <p class="label">WAIT TIME</p>
+                  <h4 id="mon-wait-time">3.2m</h4>
+                  <span class="trend green-text">-8%</span>
+                </div>
+                <div class="metric-card">
+                  <p class="label">EFFICIENCY</p>
+                  <h4 id="mon-efficiency">87%</h4>
+                  <span class="trend orange-text">+5%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monitoring Stats Tab -->
+            <div id="mon-stats" class="mon-subview" style="display:none;">
+              <div style="padding: 20px; text-align: center;">
+                <h4 style="margin-bottom:20px; color:#0f172a">Daily Intersection Stats</h4>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 20px;">
+                  <div style="background:var(--primary-blue-light); padding:20px; border-radius:12px;">
+                    <h2 style="color:var(--primary-blue-solid)">42k</h2>
+                    <p style="font-size:12px; color:var(--text-secondary)">Total Cars Passed</p>
+                  </div>
+                  <div style="background:var(--green-light); padding:20px; border-radius:12px;">
+                    <h2 style="color:var(--green-main)">98%</h2>
+                    <p style="font-size:12px; color:var(--text-secondary)">Uptime</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Monitoring History Tab -->
+            <div id="mon-history" class="mon-subview" style="display:none;">
+              <div style="padding: 20px;">
+                <h4 style="margin-bottom:20px; color:#0f172a">Event History Log</h4>
+                <ul
+                  style="list-style: none; color: var(--text-secondary); font-size: 14px; display:flex; flex-direction:column; gap:10px;">
+                  <li><strong class="blue-text">[09:12]</strong> Emergency Vehicle detected. Signal preempted.</li>
+                  <li><strong class="green-text">[08:45]</strong> Routine diagnostic completed. Systems nominal.</li>
+                  <li><strong class="orange-text">[08:15]</strong> Peak hour flow adapted sequence initialized.</li>
+                  <li><strong class="blue-text">[07:30]</strong> Operator 'Traffic Police 101' logged in.</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="right-column">
+            <div class="card control-card">
+              <h3>Traffic Control</h3>
+              <p style="font-size: 12px; color: var(--text-secondary); margin-top: -20px; margin-bottom: 15px;">Click a
+                signal (N/S/E/W) on map to override separately</p>
+              <div class="action-buttons">
+                <button class="action-btn emergency" onclick="triggerOverride('EMERGENCY')">
+                  <span class="btn-title"><i class="fa-solid fa-triangle-exclamation"></i> Emergency Override</span>
+                  <span class="btn-desc">Clear all lanes immediately (All Red)</span>
+                </button>
+                <button class="action-btn extend" onclick="triggerOverride('EXTEND')">
+                  <span class="btn-title"><i class="fa-solid fa-stopwatch"></i> Extend Green Time</span>
+                  <span class="btn-desc">Add 30 seconds to current phase</span>
+                </button>
+                <button class="action-btn manual" onclick="triggerOverride('MANUAL')">
+                  <span class="btn-title"><i class="fa-solid fa-hand-pointer"></i> Manual Control</span>
+                  <span class="btn-desc">Take direct control of signals</span>
+                </button>
+                <button class="action-btn reset" onclick="triggerOverride('RESET')">
+                  <span class="btn-title"><i class="fa-solid fa-rotate-right"></i> Reset to Auto</span>
+                  <span class="btn-desc">Return to AI optimization</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-row">
+            <div class="card select-intersection">
+              <h3>Select Intersection</h3>
+              <select class="styled-select" id="intersection-selector"
+                style="width:100%; padding:15px; margin-top:15px; border-radius:10px; border:1px solid #e2e8f0; outline:none; font-family:'Inter'; font-size:15px; color:#1e293b;">
+                <option value="Mirpur 10">Mirpur 10 (42ND ST & BROADWAY)</option>
+                <option value="Times Square">Times Square Core</option>
+                <option value="Highway Exit 5">Highway Exit 5</option>
+                <option value="Downtown">Downtown Main Ave</option>
+              </select>
+            </div>
+            <div class="card camera-feed">
+              <div class="card-header-small">
+                <h3>Camera Interaction</h3>
+                <div class="feed-actions">
+                  <span class="live-badge"><i class="fa-solid fa-video"></i> LIVE</span>
+                  <i class="fa-solid fa-expand fullscreen-icon"></i>
+                </div>
+              </div>
+              <!-- Added exactly 2 camera feeds -->
+              <div style="display:flex; gap: 15px; margin-top: 15px; height: 120px;">
+                <div
+                  style="flex:1; background: #000; border-radius:10px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#334155;">
+                  <i class="fa-solid fa-camera" style="font-size:30px;"></i>
+                  <span
+                    style="position:absolute; top:8px; left:8px; color:white; font-size:10px; font-weight:bold; background:rgba(0,0,0,0.5); padding:2px 6px; border-radius:4px;">CAM
+                    1 - NORTH</span>
+                </div>
+                <div
+                  style="flex:1; background: #000; border-radius:10px; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#334155;">
+                  <i class="fa-solid fa-camera" style="font-size:30px;"></i>
+                  <span
+                    style="position:absolute; top:8px; left:8px; color:white; font-size:10px; font-weight:bold; background:rgba(0,0,0,0.5); padding:2px 6px; border-radius:4px;">CAM
+                    2 - SOUTH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS VIEW -->
+      <div id="view-analytics" class="page-view" style="display: none;">
+        <div class="page-padding">
+          <header class="topbar-alt">
+            <div class="header-left">
+              <div style="display:flex; align-items:center; gap: 10px;">
+                <div class="mobile-nav-trigger"><i class="fa-solid fa-bars"></i></div>
+                <h2>Analytics Dashboard</h2>
+              </div>
+              <p class="subtitle">Last updated: <span id="analytics-date">2026-03-01 23:19:42 UTC</span> <span
+                  class="live-dot-text"><span class="dot green" style="margin-left: 10px;"></span> Live</span></p>
+            </div>
+            <div class="header-right">
+              <i class="fa-solid fa-filter filter-icon-top"></i>
+              <div class="user-profile-badge">
+                <div class="profile-icon">T</div>
+                <span>Traffic Police 101</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="time-filters-row">
+            <div class="time-filters" id="analytics-time-filters">
+              <button class="filter-btn solid-blue" data-range="hour">Last Hour</button>
+              <button class="filter-btn border" data-range="6h">Last 6H</button>
+              <button class="filter-btn border" data-range="24h">Last 24H</button>
+              <button class="filter-btn border" data-range="week">Last Week</button>
+              <button class="filter-btn border" data-range="month">Last Month</button>
+            </div>
+          </div>
+
+          <div class="analytics-grid-top">
+            <div class="card traffic-volume-chart-card">
+              <div class="card-header-clean">
+                <h3><i class="fa-solid fa-arrow-trend-up blue-text"></i> Traffic Volume</h3>
+                <span class="subtitle-text" id="analytics-chart-subtitle">Last Hour</span>
+              </div>
+              <div class="vol-stats">
+                <div class="vol-col">
+                  <h2 id="vol-stat-1">362</h2>
+                  <p>Current Volume</p>
+                  <span class="trend green-text">+5.2%</span>
+                </div>
+                <div class="vol-col">
+                  <h2 id="vol-stat-2">19%</h2>
+                  <p>Congestion</p>
+                  <span class="trend red-text">+8.7%</span>
+                </div>
+              </div>
+              <div class="main-chart-container">
+                <canvas id="trafficVolChart" style="height: 250px; width: 100%;"></canvas>
+              </div>
+            </div>
+
+            <div class="card predictive-analytics">
+              <div class="card-header-clean">
+                <h3><i class="fa-solid fa-arrow-trend-up blue-text"></i> Predictive Analytics</h3>
+              </div>
+              <div class="prediction-list">
+                <div class="prediction-item">
+                  <div class="pred-header">
+                    <span class="pred-title">Morning Rush Prediction</span>
+                    <span class="val-badge green-bg" id="pred-val-1">94%</span>
+                  </div>
+                  <p class="pred-desc">Peak starting at 07:30</p>
+                  <span class="status-text green-text">High volume expected</span>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill dark-fill" id="pred-bar-1"
+                      style="width: 94%; transition: width 0.5s;"></div>
+                  </div>
+                </div>
+
+                <div class="prediction-item">
+                  <div class="pred-header">
+                    <span class="pred-title">Weather Impact</span>
+                    <span class="val-badge orange-bg" id="pred-val-2">87%</span>
+                  </div>
+                  <p class="pred-desc">Clear conditions today</p>
+                  <span class="status-text green-text">Normal traffic flow</span>
+                  <div class="progress-bar-bg">
+                    <div class="progress-bar-fill orange-fill" id="pred-bar-2"
+                      style="width: 87%; transition: width 0.5s;"></div>
+                  </div>
+                </div>
+
+                <div class="prediction-item no-border">
+                  <div class="pred-header">
+                    <span class="pred-title">Incident Probability</span>
+                    <span class="val-badge green-bg" id="pred-val-3">9%</span>
+                  </div>
+                  <!-- Swapped 91% to 9% because high incident probability is bad. Added bar. -->
+                  <div class="progress-bar-bg" style="margin-top: 10px;">
+                    <div class="progress-bar-fill green-fill" id="pred-bar-3"
+                      style="width: 9%; transition: width 0.5s; background:var(--green-main);"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card adaptive-peak">
+            <div class="header-with-tabs">
+              <h3>Adaptive Peak Analysis</h3>
+              <div class="small-tabs" id="adaptive-tabs">
+                <button class="active green-pill" data-tab="today">Today</button>
+                <button class="dark-pill" data-tab="tomorrow">Tomorrow</button>
+                <button class="dark-pill" data-tab="week">This Week</button>
+              </div>
+            </div>
+            <div class="peak-box">
+              <div class="peak-content">
+                <div class="peak-title">
+                  <span class="dot green"></span> <span id="adaptive-title">Early Morning</span>
+                </div>
+                <div class="peak-time" id="adaptive-time">05:00 - 06:30</div>
+              </div>
+              <div class="peak-percent" id="adaptive-percent">25%</div>
+              <div class="full-progress">
+                <div class="full-line"></div>
+                <div class="full-progress-fill green-fill" id="adaptive-bar"
+                  style="width: 25%; left: 0; transition: width 0.5s, left 0.5s;"></div>
+              </div>
+            </div>
+            <div class="ai-status-row">
+              <div class="ai-stat-left">
+                <p>AI Adaptation Status</p>
+                <span class="status-text green-text">Signals auto-adjusting</span>
+              </div>
+              <i class="fa-solid fa-wand-magic-sparkles green-text spark-icon"></i>
+            </div>
+          </div>
+
+          <div class="card data-export">
+            <h3>Data Export & Reports</h3>
+            <div class="export-list">
+              <button class="export-btn" onclick="downloadCSV()">
+                <div class="ex-icon blue-icon-bg"><i class="fa-solid fa-download"></i></div>
+                <div class="ex-text">
+                  <strong>Export Real-time CSV</strong>
+                  <p>Live traffic data</p>
+                </div>
+              </button>
+              <button class="export-btn" onclick="alert('Generating Comprehensive PDF Report... Sent to mail.')">
+                <div class="ex-icon blue-icon-bg"><i class="fa-solid fa-file-pdf"></i></div>
+                <div class="ex-text">
+                  <strong>Generate Analytics PDF</strong>
+                  <p>Comprehensive analysis report</p>
+                </div>
+              </button>
+              <button class="export-btn" onclick="copyToClipboard('https://traffic-ai.system/shared/live-dashboard')">
+                <div class="ex-icon blue-icon-bg"><i class="fa-solid fa-share-nodes"></i></div>
+                <div class="ex-text">
+                  <strong>Share Live Dashboard</strong>
+                  <p>Real-time view link</p>
+                </div>
+              </button>
+              <button class="export-btn" onclick="promptEmail()">
+                <div class="ex-icon blue-icon-bg"><i class="fa-solid fa-code"></i></div>
+                <div class="ex-text">
+                  <strong>API Data Access</strong>
+                  <p>RESTful endpoints</p>
+                </div>
+              </button>
+            </div>
+            <div class="export-footer">
+              <div class="footer-row">
+                <span>Last export:</span>
+                <strong>2026-06-29 04:30 UTC</strong>
+              </div>
+              <div class="footer-row">
+                <span>Auto-export:</span>
+                <strong class="green-text">Enabled (Daily at 00:00 UTC)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW (NEW!) -->
+      <div id="view-settings" class="page-view" style="display: none;">
+        <div class="page-padding">
+          <header class="topbar-alt">
+            <div style="display:flex; align-items:center; gap: 10px;">
+              <div class="mobile-nav-trigger"><i class="fa-solid fa-bars"></i></div>
+              <h2>System Settings</h2>
+            </div>
+          </header>
+          <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h3 style="margin-bottom: 24px;">Global Configuration</h3>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div>
+                <label style="display:block; font-size:14px; font-weight:600; margin-bottom:8px;">AI
+                  Aggressiveness</label>
+                <select class="styled-select"
+                  style="width:100%; padding:15px; border-radius:10px; border:1px solid #e2e8f0; outline:none; font-family:'Inter'; font-size:15px; background:var(--bg-main);">
+                  <option>Low (Conservative Timings)</option>
+                  <option selected>Balanced</option>
+                  <option>High (Aggressive Priority Swapping)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:14px; font-weight:600; margin-bottom:8px;">Camera Feedback
+                  Loop</label>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <input type="checkbox" checked style="width:18px; height:18px;">
+                  <span style="font-size:14px; color:var(--text-secondary);">Enable video-based machine learning
+                    continuous updates</span>
+                </div>
+              </div>
+              <div>
+                <label style="display:block; font-size:14px; font-weight:600; margin-bottom:8px;">Notification
+                  Level</label>
+                <select class="styled-select"
+                  style="width:100%; padding:15px; border-radius:10px; border:1px solid #e2e8f0; outline:none; font-family:'Inter'; font-size:15px; background:var(--bg-main);">
+                  <option>All events + Logs</option>
+                  <option selected>Important Alerts Only (Accidents/Heavy Congestion)</option>
+                  <option>Silent Mode</option>
+                </select>
+              </div>
+              <button class="filter-btn solid-blue" style="padding:15px; font-size:16px; margin-top:10px;"
+                onclick="alert('Settings Saved Successfully!')">Save Configuration</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Copied Dashboard Link to clipboard!");
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>
